@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Редактор материалов · Введение в Python</title>
+    <link rel="stylesheet" href="assets/lesson.css" />
+    <link rel="stylesheet" href="assets/editor.css" />
+    <script src="assets/vendor/marked.min.js"></script>
+    <script src="assets/vendor/purify.min.js"></script>
+    <script type="module" src="assets/editor.js"></script>
+  </head>
+  <body>
+    <header class="tools">
+      <a href="index.html">← К курсу</a>
+      <h1>Редактор материалов</h1>
+      <button id="new">Новый материал</button
+      ><button id="open">Открыть .md</button
+      ><input id="file" type="file" accept=".md,.markdown" hidden />
+      <button id="save" class="primary">Скачать Markdown</button>
+    </header>
+    <div class="desk">
+      <div class="draft">
+        <label>Имя файла<input id="name" value="lecture_01.md" /></label>
+        <label>Раздел<select id="sections"></select></label>
+        <div class="tools">
+          <button id="section">+ Раздел</button
+          ><button id="text">+ Текст</button><button id="code">+ Python</button>
+        </div>
+        <p id="status" role="status">
+          Изменения хранятся до закрытия страницы. Скачайте файл перед выходом.
+        </p>
+        <div id="fields"></div>
+      </div>
+      <div class="view">
+        <div class="eyebrow">Предпросмотр · без выполнения кода</div>
+        <div id="preview" inert></div>
+      </div>
+    </div>
+  </body>
+</html>
